@@ -243,7 +243,7 @@ body.cine #joy,body.cine #joy2,body.cine #hint,body.cine #toast{display:none!imp
 <div><dt>Hall height</dt><dd>25 ft<small>7.6 m</small></dd></div>
 <div><dt>Upper floor</dt><dd>12 ft 2 in<small>3.7 m up</small></dd></div>
 <div><dt>Roof height</dt><dd>24 to 31 ft<small>7.4 to 9.6 m</small></dd></div>
-<div><dt>Entrance door</dt><dd>6 × 7 ft double<small>1.8 × 2.1 m</small></dd></div>
+<div><dt>Entrance door</dt><dd>4 ft 8 in × 7 ft double<small>1.4 × 2.1 m</small></dd></div>
 <div><dt>Floor area</dt><dd>2,808 sq ft<small>261 m²</small></dd></div>
 </dl><p>Roof slopes gently from front to back. Walls are 9 in (230 mm) thick.</p></aside>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2522,8 +2522,8 @@ bx(-T,L+T,0,HFA,-T,0,mWall,G.walls);                                   // A wall
   s.moveTo(3.773,0);s.lineTo(L+T,0);s.lineTo(L+T,HFE);s.lineTo(3.773,HFE);s.closePath();
   
   const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:T,bevelEnabled:false}),mWall);m.position.z=W;G.walls.add(m);
-  bx(.59,2.54,DH-.04,DH+.06,W-.02,W+T+.02,mPlate,G.walls);bx(.59,.69,0,DH,W-.02,W+T+.02,mPlate,G.walls);bx(2.44,2.54,0,DH,W-.02,W+T+.02,mPlate,G.walls);
-  [[.69,1],[2.44,-1]].forEach(([hx,dr])=>mkDoor({hx,hz:W+T/2,ax:'x',dr,w:.875,h:2.05,t:.06,sw:-dr,cx:1.565,cz:W+T/2,r:2.4,g:[.65,2.48,W-.02,W+T+.02]}));
+  bx(.10,1.72,DH-.04,DH+.06,W-.02,W+T+.02,mPlate,G.walls);bx(.10,.20,0,DH,W-.02,W+T+.02,mPlate,G.walls);bx(1.62,1.72,0,DH,W-.02,W+T+.02,mPlate,G.walls);
+  [[.2,1],[1.62,-1]].forEach(([hx,dr])=>mkDoor({hx,hz:W+T/2,ax:'x',dr,w:.71,h:2.05,t:.06,sw:-dr,cx:.91,cz:W+T/2,r:2.4,g:[.16,1.66,W-.02,W+T+.02]}));
 // entrance leaves: aluminium frame, tinted glass, long bar handles on both faces
 {const fr=M(0x22272a,{metalness:.5,roughness:.4}),gl=M(0x05090c,{metalness:.6,roughness:.12,transparent:true,opacity:.76,depthWrite:false}),st=M(0xdfe2e4,{metalness:.45,roughness:.25});
  doors.slice(-2).forEach(d=>{const p=d.p,o=d.o,w=o.w,h=o.h,t=o.t,dr=o.dr,old=p.children[0];p.remove(old);old.geometry.dispose();
@@ -2575,25 +2575,26 @@ bx(3.54,3.775,6.86,6.916,0,W,mSlab,G.floor2);   // closes the joint so the terra
 // ===== mezzanine (bay 1-2): 150 slab with an L-shaped stair well =====
 {const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(3.658,0);sh.lineTo(3.658,W);sh.lineTo(0,W);sh.closePath();
  const p=pts=>{const h=new THREE.Path();h.moveTo(...pts[0]);pts.slice(1).forEach(q=>h.lineTo(...q));h.closePath();sh.holes.push(h)};
- p([[2.49,8.9],[3.52,8.9],[3.52,11.86],[1.65,11.86],[1.65,10.81],[2.49,10.81]]);
+ p([[1.42,7.211],[3.52,7.211],[3.52,10.61],[2.62,10.61],[2.62,8.21],[1.42,8.21]]);
  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:SL,bevelEnabled:false}),mSlab);m.rotation.x=Math.PI/2;m.position.y=MZ;G.mezz.add(m)}
 [0,3.658].forEach(x=>bx(x-.1,x+.1,MZ-SL-.45,MZ-SL,0,W,mSteel,G.mezz));
 for(let k=1;k<8;k++)if(k<5)bx(0,3.658,MZ-SL-.3,MZ-SL,k*W/8-.05,k*W/8+.05,mSteel,G.mezz);
-// ===== 3-FLIGHT STAIR from the client's sketch: 20 risers x 185.9 = 10 + 5 + 5.
-// Flight 1 (ground) climbs NORTH up the 1284 corridor (9 treads x 250, width 1200) to a corner landing against walls A and line 1.
-// Flight 2 climbs EAST along wall A (4 treads x 290, width 1000) to an east landing at line 2.
-// Flight 3 returns WEST (4 treads x 290, width 938) and steps onto the first floor at x 1450 =====
-const r=MZ/20,F1x0=.25,F1x1=1.45,g2=(10.81-8.36)/9;
-for(let j=0;j<5;j++){const x=1.25+.25*j,t=(1+j)*r;bx(x-.03,x+.25,t-.04,t,7.32,8.36,mTread,G.stair);bx(x,x+.012,t-r,t-.04,7.32,8.36,mTread,G.stair)}
-bx(2.49,3.54,6*r-.3,6*r,7.32,8.36,mTread,G.stair);
-for(let j=0;j<9;j++){const z=8.36+g2*j,t=(7+j)*r;bx(2.49,3.54,t-.04,t,z-.03,z+g2,mTread,G.stair);bx(2.49,3.54,t-r,t-.04,z,z+.012,mTread,G.stair)}
-bx(2.49,3.54,16*r-.3,16*r,10.81,11.86,mTread,G.stair);
-for(let j=0;j<3;j++){const x=2.49-.28*j,t=(17+j)*r;bx(x-.28,x+.03,t-.04,t,10.81,11.86,mTread,G.stair);bx(x-.012,x,t-r,t-.04,10.81,11.86,mTread,G.stair)}
-bx(1.638,1.65,19*r,MZ-SL,10.81,11.86,mTread,G.stair);
-[7.33,8.35].forEach(z=>plate(V(1.25,r-.13,z),V(2.49,6*r-.13,z),.008,.25,mStair,G.stair));
-[2.5,3.53].forEach(x=>plate(V(x,7*r-.13,8.36),V(x,16*r-.13,10.81),.008,.25,mStair,G.stair));
-[10.82,11.85].forEach(z=>plate(V(2.49,17*r-.13,z),V(1.65,20*r-.13,z),.008,.25,mStair,G.stair));
-[[2.5,8.27,6],[3.45,7.33,6],[2.5,10.83,16],[3.45,11.77,16]].forEach(([x,z,n])=>bx(x,x+.08,0,n*r-.3,z,z+.08,mStair,G.stair));
+// ===== STAIR from the client's plan sketch: 20 risers x 185.9 = 5 + 10 + 5.
+// Flight 1 starts inside near the entrance and climbs toward it to a corner landing. Flight 2 climbs back along line 2.
+// Flight 3 turns toward the side wall and arrives on the first floor beside door D =====
+const r=MZ/20,g=.3,ZA=9.71,ZL=10.91,ZT=8.21;
+for(let j=0;j<4;j++){const z=ZA+g*j,t=(1+j)*r;bx(1.72,2.62,t-.04,t,z-.03,z+g,mTread,G.stair);bx(1.72,2.62,t-r,t-.04,z,z+.012,mTread,G.stair)}
+bx(2.608,2.62,4*r,5*r-.04,ZL,W,mTread,G.stair);
+bx(1.72,3.54,5*r-.15,5*r,ZL,W,mTread,G.stair);
+for(let j=0;j<9;j++){const z=ZL-g*j,t=(6+j)*r;bx(2.62,3.54,t-.04,t,z-g,z+.03,mTread,G.stair);bx(2.62,3.54,t-r,t-.04,z-.012,z,mTread,G.stair)}
+bx(2.62,3.54,14*r,15*r-.04,ZT-.012,ZT,mTread,G.stair);
+bx(2.62,3.54,15*r-.15,15*r,7.21,ZT,mTread,G.stair);
+for(let j=0;j<4;j++){const x=2.62-g*j,t=(16+j)*r;bx(x-g,x+.03,t-.04,t,7.21,ZT,mTread,G.stair);bx(x-.012,x,t-r,t-.04,7.21,ZT,mTread,G.stair)}
+bx(1.408,1.42,19*r,MZ-SL,7.21,ZT,mTread,G.stair);
+[1.73,2.61].forEach(x=>plate(V(x,r-.13,ZA),V(x,5*r-.13,ZL),.008,.25,mStair,G.stair));
+[2.63,3.53].forEach(x=>plate(V(x,6*r-.13,ZL),V(x,15*r-.13,ZT),.008,.25,mStair,G.stair));
+[7.22,8.2].forEach(z=>plate(V(2.62,16*r-.13,z),V(1.42,20*r-.13,z),.008,.25,mStair,G.stair));
+[[1.73,10.92,5],[1.73,11.78,5],[3.45,11.78,5],[3.45,7.32,15]].forEach(([x,z,n])=>bx(x,x+.08,0,n*r-.15,z,z+.08,mStair,G.stair));
 // ===== PROJECTOR ROOM (first floor): window frame + glass, projector block, projector =====
 {const fz1=PWz1,fz2=PWz2,fy1=PWy1,fy2=PWy2,x1=3.523,x2=3.793;   // frame 20 mm proud of both faces
  bx(x1,x2,fy1-.05,fy1+.04,fz1-.05,fz2+.05,mPlate,G.walls);bx(x1,x2,fy2-.04,fy2+.05,fz1-.05,fz2+.05,mPlate,G.walls);      // sill + head
@@ -2615,8 +2616,9 @@ function rail(a,b,h){const hv=V(0,h,0),up=p=>p.clone().add(hv),lo=p=>p.clone().a
   cyl(up(a),up(b),.025,mHand,G.rail);cyl(a.clone().addScaledVector(hv,.5),b.clone().addScaledVector(hv,.5),.012,mRail,G.rail);cyl(lo(a),lo(b),.012,mRail,G.rail);
   const n=Math.ceil(a.distanceTo(b)/.11);for(let i=0;i<=n;i++){const p=a.clone().lerp(b,i/n);cyl(lo(p),up(p),.006,mRail,G.rail)}
   [a,b].forEach(p=>cyl(p,up(p),.025,mRail,G.rail))}
-rail(V(1.25,r,8.34),V(2.49,6*r,8.34),.9);rail(V(2.51,7*r,8.36),V(2.51,16*r,10.81),.9);rail(V(2.49,17*r,10.83),V(1.65,20*r,10.83),.9);
-rail(V(2.49,MZ,8.9),V(3.52,MZ,8.9),1);rail(V(2.49,MZ,8.9),V(2.49,MZ,10.81),1);
+rail(V(1.74,r,ZA),V(1.74,5*r,ZL),.9);rail(V(1.74,5*r,ZL),V(1.74,5*r,11.84),.9);rail(V(1.74,5*r,11.84),V(3.5,5*r,11.84),.9);
+rail(V(2.64,6*r,ZL),V(2.64,15*r,ZT),.9);rail(V(2.62,16*r,8.19),V(1.42,20*r,8.19),.9);
+rail(V(1.42,MZ,8.23),V(2.6,MZ,8.23),1);rail(V(2.6,MZ,8.23),V(2.6,MZ,10.63),1);rail(V(2.6,MZ,10.63),V(3.52,MZ,10.63),1);
 // (first-floor guard round the well removed: flight 4 now starts there)
 // ===== bracing: A side X bays 1–2,3–4,4–5 · E side P-brace bay 1–2, X bays 3–4,4–5 =====
 function rod(a,b){cyl(a,b,.02,mBr,G.steel)}
@@ -2644,10 +2646,10 @@ xs.forEach((x,i)=>scene.add(label(String(i+1),x,.3,-T-.9,.4,'#1f5f7a')));
 [["A",0],["B",3.962],["C",5.943],["D",7.924],["E",W]].forEach(([c,z])=>scene.add(label(c,-.9,.3,z,.4,'#1f5f7a')));
 const N=(t,x,y,z,c,g,sc)=>(g||scene).add(label(t,x,y,z,sc||.4,c||'#b3402a'));
 N("X-BRACE",xs[1]/2,hE+1.4,-T-.2);N("X-BRACE",(xs[2]+xs[3])/2+3,hE+1.4,-T-.2);N("P-BRACE",xs[1]/2,hE+1.4,W+T+.3);N("X-BRACE",(xs[2]+xs[3])/2+3,hE+1.4,W+T+.3);
-N("WASHROOM",1.9,2.3,5.9,'#1d2a2f');N("TECHNICIAN ROOM",3.0,2.8,5.9,'#1d2a2f');N("DOUBLE DOOR ENTRANCE 1830×2100",1.6,3.2,W+T+.3,'#1d2a2f');N("FASCIA",L/2,hE+1.6,W+T+.3,'#1d2a2f');
+N("WASHROOM",1.9,2.3,5.9,'#1d2a2f');N("TECHNICIAN ROOM",3.0,2.8,5.9,'#1d2a2f');N("DOUBLE DOOR ENTRANCE 1420×2100",.91,3.2,W+T+.3,'#1d2a2f');N("FASCIA",L/2,hE+1.6,W+T+.3,'#1d2a2f');
 N("ROOM · door D",2.6,RH+.5,4.7,'#1d2a2f');N("CUSTOMER LOBBY MEZZANINE",1.9,MZ+.5,9.5,'#1d2a2f');N("230 brick",L/2,hA+.6,-T-.2,'#1d2a2f');
-N("U-STAIR: 20 risers x 185.9 (10 + 5 + 5)",1.9,MZ+2.4,1.3,'#1d2a2f',G.dims,.35);N("FLIGHT 1 (ground): 9 treads x 250, width 1200 → north",.9,2.4,3.1,'#1d2a2f',G.dims,.3);
-N("STAIR UP",2.0,2.0,7.8,'#1d2a2f',G.dims,.3);
+N("U-STAIR: 20 risers x 185.9 (5 + 10 + 5)",1.9,MZ+2.4,1.3,'#1d2a2f',G.dims,.35);N("FLIGHT 1 (ground): 4 treads x 300, width 900 → entrance",1.9,1.9,9.8,'#1d2a2f',G.dims,.3);
+N("STAIR UP",2.17,1.6,9.6,'#1d2a2f',G.dims,.3);
 N("DOOR D · ground",.9,2.7,5.8,'#1d2a2f',G.dims,.33);N("FLAT TERRACE",L/2,7.6,W/2,'#1d2a2f',G.dims,.4);N("PROJECTOR WINDOW 700×600",3.4,MZ+1.9,5.943,'#b3402a',G.dims,.3);N("PROJECTOR BLOCK",3.0,MZ+1.2,4.75,'#1d2a2f',G.dims,.28);
 N("MAIN DOOR 1200×2100 (inside buffer room)",5.4,2.6,4.0,'#b3402a',G.dims,.33);
 
@@ -2819,17 +2821,17 @@ const screenTex=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.hei
  brick(L+2*T,H,L/2,H/2,-T-.012,Math.PI);brick(W+2*T,H,-T-.012,H/2,W/2,-Math.PI/2);brick(W+2*T,H,L+T+.012,H/2,W/2,Math.PI/2);brick(L+T-3.773,H,(L+T+3.773)/2,H/2,F,0);
  const mGl=M(0x2c4a55,{metalness:.6,roughness:.12,transparent:true,opacity:.82}),mFr=M(0x1b2023,{metalness:.5,roughness:.4});
  const mSee=mGl.clone();mSee.color.set(0x05090c);mSee.opacity=.76;mSee.depthWrite=false;
- const xs_=[-T,.65,1.565,2.48,3.773],ys=[0,DH+.05,3.75,5.1,6.5,H];
- for(let i=0;i<4;i++)for(let j=0;j<5;j++){if(j==0&&(i==1||i==2))continue;bx(xs_[i]+.02,xs_[i+1]-.02,ys[j]+.02,ys[j+1]-.02,F,F+.015,mSee,W_)}
+ const xs_=[-T,.16,.91,1.66,2.72,3.773],ys=[0,DH+.05,3.75,5.1,6.5,H];
+ for(let i=0;i<5;i++)for(let j=0;j<5;j++){if(j==0&&(i==1||i==2))continue;bx(xs_[i]+.02,xs_[i+1]-.02,ys[j]+.02,ys[j+1]-.02,F,F+.015,mSee,W_)}
  xs_.forEach((x,i)=>bx(x-.025,x+.025,i==2?DH+.05:0,H,F,F+.05,mFr,W_));
  ys.slice(1).forEach(y=>bx(-T,3.773,y-.025,y+.025,F,F+.05,mFr,W_));
  W_.children.forEach(o=>{if(o.isMesh&&(o.material===mSee||(o.material===mFr)))o.userData.glz=1});
  // canopy over the entrance
- const c=bx(.3,2.85,2.62,2.68,F,F+1.5,mGl,W_);c.rotation.x=.12;
- [.35,1.1,2.03,2.8].forEach(x=>{const b=bx(x-.03,x+.03,2.55,2.61,F,F+1.5,mFr,W_);b.rotation.x=.12});
+ const c=bx(-.19,2.0,2.62,2.68,F,F+1.5,mGl,W_);c.rotation.x=.12;
+ [-.14,.58,1.24,1.95].forEach(x=>{const b=bx(x-.03,x+.03,2.55,2.61,F,F+1.5,mFr,W_);b.rotation.x=.12});
  // planters
  const mPot=M(0xa8502e),mLeaf=M(0x5f8f2a,{side:THREE.DoubleSide}),mBed=M(0x4a5054);
- [-.1,.25,2.95,3.4,4.3,5.2,7.6,8.5,9.4,10.3,11.2,12.1,13].forEach(x=>{bx(x-.2,x+.2,0,.3,F+.2,F+.6,mPot,W_);for(let k=0;k<9;k++){const a=k*.7,l=new THREE.Mesh(new THREE.ConeGeometry(.045,.7,4),mLeaf);l.position.set(x+Math.cos(a)*.13,.56,F+.4+Math.sin(a)*.13);l.rotation.set(Math.sin(a)*.6,0,-Math.cos(a)*.6);W_.add(l)}});
+ [2.45,2.9,3.4,4.3,5.2,7.6,8.5,9.4,10.3,11.2,12.1,13].forEach(x=>{bx(x-.2,x+.2,0,.3,F+.2,F+.6,mPot,W_);for(let k=0;k<9;k++){const a=k*.7,l=new THREE.Mesh(new THREE.ConeGeometry(.045,.7,4),mLeaf);l.position.set(x+Math.cos(a)*.13,.56,F+.4+Math.sin(a)*.13);l.rotation.set(Math.sin(a)*.6,0,-Math.cos(a)*.6);W_.add(l)}});
  bx(3.9,13.4,0,.12,F+.12,F+.68,mBed,W_);
  // studio name board on the brick (uses the logo already in this file)
  const cv=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv);
@@ -2882,7 +2884,7 @@ pl(0x3a5cff,.6,15,7,4.8,HC);pl(0x3a5cff,.6,15,16,4.8,HC);pl(0xb9a2ff,1.4,14,L-3,
 sp_(0xffe6c8,2.0,16,.62,.8,12.8,5.3,HC,12.8,1.0,HC);sp_(0xfff0dc,1.5,18,.7,.9,8.2,5.3,HC,8.2,.8,HC);
 pl(0xffd9a8,.45,9,2.3,2.8,9.5);pl(0xffd9a8,.9,10,2.3,3,W+2.5);
 // walking colliders: building shell, brick room, line-2 wall (gap = main door), stair 1, liners, stage front, foyer riser, sofa, console
-TH.OB.push([-T-.1,L+T+.1,-T-.1,0],[-T-.1,0,0,W],[L,L+T+.1,0,W],[-T-.1,.65,W,W+T+.05],[2.48,L+T+.1,W,W+T+.05],
+TH.OB.push([-T-.1,L+T+.1,-T-.1,0],[-T-.1,0,0,W],[L,L+T+.1,0,W],[-T-.1,.16,W,W+T+.05],[1.66,L+T+.1,W,W+T+.05],
  [3.543,3.773,0,.5],[3.543,3.773,1.7,W],
  [X0-.5,L,0,Z0_],[X0-.5,L,Z1_,W],[L-1.1,L,0,W],[12.2,13.4,3.55,8.35]);
 [[0,.37,7.06,7.21],[1.45,3.543,7.06,7.21]].forEach(q=>{q.bot=MZ-.2;TH.OB.push(q)});
@@ -2927,13 +2929,14 @@ document.getElementById('front').onclick=()=>{setK('walls',false);view(-Math.PI/
 document.getElementById('stv').onclick=()=>{setK('roof',false);setK('walls',false);setK('floor2',true);view(-2.5,.9,12,[1.7,2.5,8.8])};
 
 // ===== WALK MODE: joystick / WASD, drag to look, doors open on approach =====
-let walk=false,run=false,jx=0,jy=0,kx=0,ky=0;const P={x:2.3,z:W+T+3.2,y:1.65,fy:0,vx:0,vy:0,yaw:0,pit:0},KY={},SPR=[];scene.traverse(o=>{if(o.isSprite)SPR.push(o)});
+let walk=false,run=false,jx=0,jy=0,kx=0,ky=0;const P={x:.91,z:W+T+3.2,y:1.65,fy:0,vx:0,vy:0,yaw:0,pit:0},KY={},SPR=[];scene.traverse(o=>{if(o.isSprite)SPR.push(o)});
 // ---- multi-level walking: ground, stair flights 1-6, landings, first floor (mezzanine), second floor ----
 const RH_=MZ+3.048,FL2_=RH_+SL,r_=MZ/20,R2_=(FL2_-MZ)/16,H_=i=>MZ+i*R2_,dd_=(2.438-1.0)/6,SF=[];
 TH.OB=TH.OB.filter(o=>!(o[0]==.25&&o[1]==1.45&&o[2]==.1));TH.OB.forEach(o=>{if(o[0]>=1.5&&o[1]<=3.55&&o[2]>=2.4&&o[3]<=7.1)o.top=RH_});
-const NG=[[1.25,3.543,7.32,8.36],[2.49,3.543,8.36,9.7]],HOLE=[[2.49,3.52,8.9,11.86],[1.65,2.49,10.81,11.86]],rc=(a,b,c,d,f)=>SF.push([a,b,c,d,f]);
-rc(1.25,2.49,7.32,8.36,x=>r_*((x-1.25)/.25+1));rc(2.49,3.543,7.32,8.36,()=>6*r_);
-rc(2.49,3.543,8.36,10.81,(x,z)=>r_*(7+(z-8.36)/.272));rc(2.49,3.543,10.81,W,()=>16*r_);rc(1.65,2.49,10.81,W,x=>r_*(17+(2.49-x)/.28));
+const NG=[[1.72,2.62,9.71,W],[2.62,3.543,8.9,W]],HOLE=[[1.42,3.52,7.21,8.21],[2.62,3.52,8.21,10.61]],rc=(a,b,c,d,f)=>SF.push([a,b,c,d,f]);
+rc(1.72,2.62,9.71,10.91,(x,z)=>r_*(1+Math.floor((z-9.71)/.3+1e-6)));rc(1.72,3.543,10.91,W,()=>5*r_);
+rc(2.62,3.543,8.21,10.91,(x,z)=>r_*(6+Math.floor((10.91-z)/.3+1e-6)));rc(2.62,3.543,7.21,8.21,()=>15*r_);
+rc(1.42,2.62,7.21,8.21,x=>r_*(16+Math.floor((2.62-x)/.3+1e-6)));
 rc(0,3.543,0,W,(x,z)=>HOLE.some(h=>x>=h[0]&&x<h[1]&&z>=h[2]&&z<h[3])?null:MZ);                  // first floor with the stair well
 rc(0,L,0,W,()=>FL2_);                                                                          // theatre roof sheet (level with the terrace)
 function surfH(x,z,fy){let best=null;const ok=h=>h!=null&&h>=fy-.55&&h<=fy+.5;
@@ -2982,6 +2985,9 @@ function rackBlink(t){const s=t/1000;
   if(face==='px')gframe('px',fixed,y,c1-u,i,sc);else if(face==='nx')gframe('nx',fixed,y,c1+u,i,sc);else gframe('pz',c1+u,y,fixed,i,sc)});
  // ground-floor lobby: frames above both arms of the L sofa
  gallery('px',.008,1.75,1.85,[0,1,2,5,6,7,12,13],.0045,826.5,203);gallery('pz',.008,1.5,1.8,[0,1,2,5,6,7,12,13],.0031,826.5,203);
+ // stair lobby sofas (client mark-up): ground floor in front of the stair, facing the steps; first floor along the front edge, facing the door
+ sofaZ(7.33,2.17,2,1,0,mLeaA);ob(1.17,3.17,7.33,8.18,1.2);
+ {const B=(x0,x1,z0,z1,a,b)=>bx(x0,x1,MZ+a,MZ+b,z0,z1,mLeaA,gw);B(.05,2.15,10.98,11.83,.08,.4);B(.05,.9,9.75,10.98,.08,.4);B(.27,1.95,10.98,11.61,.4,.52);B(.27,.9,9.95,10.98,.4,.52);B(.05,2.15,11.61,11.83,.4,.98);B(.05,.27,9.75,11.61,.4,.98);B(1.95,2.15,10.98,11.61,.4,.68);B(.27,.9,9.75,9.95,.4,.68)}ob(.05,2.15,10.98,11.83,MZ+1.2,MZ);ob(.05,.9,9.75,10.98,MZ+1.2,MZ);
  // big server rack, first-floor projector room: 2.2 m, 12 units. Moved to z 3.4 (beside the projector block, away from door D), standing against the far wall, front facing the door wall. Every LED group blinks.
  {const y=MZ,xf=2.78,xb=3.53,zc=2.2,hw=.4,hl=(q,x,yy,z)=>hp(RKM[q].halo,.16,.16,x,yy,z,0,Math.PI/2,gw);
   bx(xf,xb,y,y+2.2,zc-hw,zc+hw,mDk,gw);bx(xf-.05,xf,y,y+.1,zc-hw,zc+hw,mDk,gw);
@@ -3003,14 +3009,14 @@ const stp=(f,a,b,yT,c,yP)=>{const m=(a+b)/2,w=b-a-.1,y1=yT-.085,y2=yT-.06,P=Math
  else if(f=='nz'){bx(a+.05,b-.05,y1,y2,c-.012,c,mLed,gs);hp(hTr,w,.24,m,yP+.004,c-.13,-P/2,P,gs)}
  else if(f=='nx'){bx(c-.012,c,y1,y2,a+.05,b-.05,mLed,gs);hp(hTr,w,.24,c-.13,yP+.004,m,-P/2,-P/2,gs)}
  else{bx(c,c+.012,y1,y2,a+.05,b-.05,mLed,gs);hp(hTr,w,.24,c+.13,yP+.004,m,-P/2,P/2,gs)}};
-for(let j=0;j<=5;j++)stp('nx',7.32,8.36,(1+j)*r,1.25+.25*j,j*r);
-for(let j=0;j<=9;j++)stp('nz',2.49,3.54,(7+j)*r,8.36+g2*j-.012,(6+j)*r);
-for(let j=0;j<=3;j++)stp('px',10.81,11.86,(17+j)*r,2.49-.28*j,(16+j)*r);
+for(let j=0;j<=4;j++)stp('nz',1.72,2.62,(1+j)*r,9.71+.3*j-.012,j*r);
+for(let j=0;j<=9;j++)stp('pz',2.62,3.54,(6+j)*r,10.91-.3*j,(5+j)*r);
+for(let j=0;j<=4;j++)stp('px',7.21,8.21,(16+j)*r,2.62-.3*j,(15+j)*r);
 // --- wall step-lights (sconces with a warm glow) along the stair walls
 const scn=(x,y,z,nx,nz,g)=>{box(nx?.05:.1,.14,nz?.05:.1,x+nx*.025,y,z+nz*.025,mLed,g);box(nx?.03:.14,.2,nz?.03:.14,x+nx*.015,y,z+nz*.015,mGoldL,g);hp(hRad,.9,.9,x+nx*.055,y,z+nz*.055,0,nx?Math.PI/2:0,g)};
-scn(1.9,3*r+.9,7.32,0,1,gw);scn(3.543,10*r+.9,9.3,-1,0,gw);scn(3.543,14*r+.9,10.3,-1,0,gw);
+scn(1.9,3*r+.9,7.32,0,1,gw);scn(3.543,11*r+.9,9.3,-1,0,gw);scn(3.543,8*r+.9,10.3,-1,0,gw);
 // --- ceiling light panels + floor pools in the rooms
-const pan=(x,z,yc,yf,g)=>{bx(x-.25,x+.25,yc-.012,yc,z-.25,z+.25,mPanel,g);hp(hCe,1.6,1.6,x,yc-.02,z,Math.PI/2,0,g);hp(hFl,2.4,2.4,x,yf+.004,z,-Math.PI/2,0,g)};
+const pan=(x,z,yc,yf,g)=>{bx(x-.25,x+.25,yc-.012,yc,z-.25,z+.25,mPanel,g);hp(hCe,1.6,1.6,x,yc-.02,z,Math.PI/2,0,g);if(!(yf==MZ&&x>1.42&&z>7.21&&(z<8.21||(x>2.5&&z<10.61))))hp(hFl,2.4,2.4,x,yf+.004,z,-Math.PI/2,0,g)};
 [[.9,[1.2,2.8,4.0]],[2.6,[1.2,2.8,4.0]],[1.95,[5.9]],[3.05,[5.9]],[.65,[5.9]],[.8,[9.3,10.8]]].forEach(([x,zs])=>zs.forEach(z=>pan(x,z,MZ-SL,0,gw)));            // ground floor: brick room, corridor, lobby
 [[2.64,[3.7,5.2,6.4]],[.85,[3.9,5.2,6.6]],[.9,[7.6,9.05,10.8]],[2.6,[7.6,9.05,10.8]]].forEach(([x,zs])=>zs.forEach(z=>pan(x,z,RH,MZ,gw)));                 // first floor
 pan(.85,2.05,RH,MZ,gw);
@@ -3252,7 +3258,7 @@ line([12,0,fr],[12,7.62,fr]);pill('Main hall height','25 ft · 7.6 m',12,7.62+1.
 // highest point of the roof (back wall)
 line([L-2.5,0,bk],[L-2.5,7.916,bk]);pill('Parapet top','26 ft · 7.9 m',L-2.5,9,bk,.55);
 // entrance door
-pill('Main entrance door','Double door · 6 × 7 ft',2.3,3.5,W+T+.5,.55);
+pill('Main entrance door','Double door · 4 ft 8 in × 7 ft',1.5,3.5,W+T+.5,.55);
 }catch(e){console.error('measurements',e)}})();
 </script>
 <script>
@@ -3305,8 +3311,8 @@ d([L-.55,0,HC+4.15],[L-.55,.8,HC+4.15],'Screen bottom above floor','x',30);
 
 /* ---- front (E) wall: entrance door and window, outside and inside ---- */
 [[W+T+.2,'outside',0],[W-.2,'inside',MZ]].forEach(([z,side,base])=>{
-  d([1.1,2.6,z],[3.538,2.6,z],'Entrance door width ('+side+')','y',26);
-  d([3.62,0,z],[3.62,2.438,z],'Entrance door height ('+side+')','x',26);
+  d([.2,2.6,z],[1.62,2.6,z],'Entrance door width ('+side+')','y',26);
+  d([1.8,0,z],[1.8,2.06,z],'Entrance door height ('+side+')','x',26);
   d([1.3,MZ+2.25,z],[3.338,MZ+2.25,z],'Window width ('+side+')','y',26);
   d([1.2,MZ+.9,z],[1.2,MZ+2.1,z],'Window height ('+side+')','x',26);
   d([1.0,base,z],[1.0,MZ+.9,z],base?'Window sill above mezzanine floor':'Window sill above ground','x',26);
@@ -3330,9 +3336,9 @@ d([3.543,PWy1+.12,5.943],[3.773,PWy1+.12,5.943],'Brick wall thickness','x',8);
 });
 
 /* ---- stair ---- */
-d([.85,0,3.5],[.85,MZ/20,3.5],'Stair riser (20 steps to mezzanine)','x',8);
-d([.25,.55,3.3],[1.45,.55,3.3],'Stair flight width','y',10);
-d([.85,.3,3.19],[.85,.3,3.44],'Stair tread depth','x',7);
+d([1.6,0,9.71],[1.6,MZ/20,9.71],'Stair riser (20 steps to mezzanine)','x',8);
+d([1.72,.55,9.6],[2.62,.55,9.6],'Stair flight width','y',10);
+d([1.6,.3,9.71],[1.6,.3,10.01],'Stair tread depth','x',7);
 
 /* ---- lobby and levels ---- */
 d([3.3,0,8.8],[3.3,MZ,8.8],'Ground to mezzanine floor','x',22);
@@ -3413,8 +3419,8 @@ const SH=[
  [2.4,1.7,14.2,  2.3,1.6,10,   74, 2.6],
  [2.32,1.65,11.9,2.2,1.5,8.5,  74, 1.7],
  [1.95,1.6,10.3, 3.5,1.9,9.4,  74, 1.1],
- [1.5,1.6,9.0,   3.5,1.8,8.0,  74, 1.1],
- [1.05,1.6,7.7,  3.0,1.6,7.0,  74, 1.1],
+ [1.0,1.6,9.0,   3.5,1.8,8.0,  74, 1.1],
+ [.85,1.6,7.7,  3.0,1.6,7.0,  74, 1.1],
  [.9,1.6,6.9,    2.6,1.5,5.9,  74, 1.1],
  [1.2,1.6,6.1,   3.0,1.5,5.8,  74, 1.1],
  [1.8,1.6,5.95,  3.4,1.6,4.6,  74, 1.2],
@@ -3493,7 +3499,7 @@ const SH=[
  [.95,5.3,4.72, 1.0,5.3,7.0,  76, .9],
  [.9,5.3,6.8,   2.4,4.8,8.9, 76],
  [1.0,5.2,8.0,  2.5,4.6,8.9, 76],
- [1.0,5.1,9.6,  3.0,4.6,8.6, 76],
+ [1.4,5.1,9.6,  3.0,4.6,8.6, 76],
  [1.6,5.1,10.5, 3.2,4.6,8.6, 76],
  [2.2,5.15,11.1,2.3,4.9,16,  78],
  [2.6,5.15,11.4,3.5,4.4,18,  78],
@@ -3503,7 +3509,7 @@ const SH=[
  [2.45,5.15,11.3,1.6,5.0,9.0, 78, .5],
  [2.0,5.15,10.9, 1.0,5.1,8.5, 78, .8],
  [1.6,5.1,10.5,  .9,5.2,8.0,  76, 1.0],
- [1.0,5.1,9.6,   .9,5.3,7.0,  76, 1.1],
+ [1.4,5.1,9.6,   .9,5.3,7.0,  76, 1.1],
  [1.0,5.2,8.0,   .85,5.3,5.5, 76, 1.2],
  [.9,5.3,6.8,    .85,5.3,4.5, 76, 1.2],
  [.85,5.3,5.2,   .85,5.3,3.0, 76, 1.2],
